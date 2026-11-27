@@ -1,0 +1,175 @@
+Encapsulation:
+
+Encapsulation in Python is the process of binding data (attributes) and methods (functions) into a single logical unit (a class) and restricting the direct access to the object's data. This prevents accidental data modification, ensures data integrity via validation that means the modification of private data cannot be done directly. It can be done through setters. It is aka Data Hiding or information hiding.
+
+Access Modifiers/Specifiers:
+
+1. Public Members
+Behavior: Accessible from anywhere inside or outside the class.
+Syntax: No prefix underscores.
+
+2.Protected Members:
+
+Behavior: Intended to be accessed only within the class and its subclasses.
+Syntax: Prefixed with a single underscore (_).
+
+3.Private Members:
+
+Behavior: Hidden from direct access outside the class.
+Syntax: Prefixed with a double underscore (__).
+
+Note:
+Python does not enforce strict access modifiers at the language level. 
+
+Example:
+
+Demonstration of accessing the private attributes
+
+class Person:
+  def __init__(self, name, age):
+    self.name = name
+    self.__age = age 
+
+p1 = Person("A", 20)
+print(p1.name)
+print(p1.__age)
+
+
+
+Getters & Setters Methods in Encapsulation:
+
+Getters-To get or retrieve the value of private attribute
+
+Syntax for defining getter methods:
+
+def method_name(self):
+	return self.__private_attribute
+
+
+
+Setters-To set or update the value of private attribute
+
+Syntax for defining the setter methods:
+
+def method_name(self,updated_value):
+	self.__privateattribute=updated_value
+
+
+Example:
+
+class Person:
+  def __init__(self, name, age):
+    self.name = name
+    self.__age = age
+
+  def get_age(self):
+    return self.__age
+
+  def set_age(self, age):
+    if age > 0:
+      self.__age = age
+    else:
+      print("Age must be positive")
+
+p1 = Person("A", 25)
+print(p1.get_age())
+
+p1.set_age(26)
+print(p1.get_age())
+
+Example of Encapsulation with Inheritance:
+
+class Account:
+    def __init__(self):
+        self.__balance = 0
+
+    def deposit(self, amount):
+        self.__balance += amount
+
+    def withdraw(self, amount):
+        if amount <= self.__balance:
+            self.__balance -= amount
+            print("Withdrawal successful")
+        else:
+            print("Insufficient balance")
+
+    def get_balance(self):
+        return self.__balance
+
+class SavingsAccount(Account):
+    def show_balance(self):
+        print("Your Balance is:", self.get_balance())
+
+
+s = SavingsAccount()
+s.deposit(1500)
+s.show_balance()
+s.withdraw(500)
+s.show_balance()
+
+
+Name Mangling:
+Name mangling is a compile-time mechanism in Python that automatically renames variables or methods starting with two leading underscores (__) to prevent accidental name collisions in subclass hierarchies and also to access the private attributes and methods. That means we can access private attributes and methods indirectly with the help of name mangling concept.
+
+Example 1:
+
+class Student:
+
+    def __init__(self, name, marks):
+        self.name = name
+        self.__marks = marks
+
+    # Private method
+    def __check_marks(self):
+        return self.__marks >= 40
+
+    # Public method
+    def show_result(self):
+        if self.__check_marks():
+            print(self.name, "is Pass")
+        else:
+            print(self.name, "is Fail")
+
+
+s = Student("Rahul", 75)
+s.show_result()
+
+print(s.__marks)       
+print(s.__check_marks())  
+
+print(s._Student__marks)
+print(s._Student__check_marks())
+
+
+
+Example 2:
+
+class Parent:
+
+    def __init__(self):
+        self.__value = 10
+
+    def show_parent_value(self):
+        print("Parent value:", self.__value)
+
+class Child(Parent):
+
+    def __init__(self):
+        super().__init__()
+
+        self.__value = 20
+
+    def show_child_value(self):
+        print("Child value:", self.__value)
+
+
+c = Child()
+
+c.show_parent_value()
+c.show_child_value()
+print(c.__dict__)
+
+__dict__-It is a special attribute that returns a dictionary containing the object's attributes and their current values.
+
+
+

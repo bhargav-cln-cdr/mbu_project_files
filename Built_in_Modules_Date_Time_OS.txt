@@ -1,0 +1,601 @@
+Module:
+
+A module is a Python file or a collection of pre-written Python code that contains functions, classes, and variables that we can use in our program.
+
+When you need to work with the module you should import that module. The importing of module will be done in the following manner:
+import <module_name> as <alias_name>
+
+Calling the function's of the module:
+alias_name.function_name()
+
+Ex: import math as m
+m.sqrt(4)
+
+importing can also be done with the help of from statement.
+
+from module_name import function_name
+funtion_name([arguments])
+[arguments]-It indicates these are optional 
+
+Ex:
+from math import sqrt,pow
+res1=sqrt(4)
+res2=pow(2,2)
+print(res1," ",res2)
+
+
+Working with Date, Time, and OS modules:
+
+Date Module: The date module is used to work with calendar dates such as year, month, and day. It allows us to create dates, get the current date, compare dates, and perform calculations with dates.
+
+In Python, date is actually a class inside the datetime module, rather than a separate standard-library module.
+
+Syntax for importing date module:
+
+from datetime import date
+
+1. today()-Returns the current local date.
+
+Syntax: date.today()
+
+Example:
+
+today = date.today()
+
+print(today)
+
+
+2.date()-Creates a date object using the specified year, month, and day.
+
+Syntax: date(year, month, day)
+
+Example:
+
+d = date(2026, 9, 4)
+
+print(d)
+
+
+3.fromtimestamp()-To convert a UNIX timestamp into a date object.
+
+Syntax: date.fromtimestamp()
+
+UNIX timestamp- A Unix timestamp in Python is a single number representing the total number of seconds that have elapsed since the Unix Epoch (January 1, 1970, at 00:00:00 UTC).
+
+
+Example:
+
+timestamp = 1718456400 
+
+date_object = date.fromtimestamp(timestamp)
+
+print(date_object)    
+      
+print(type(date_object))  
+
+
+4.fromisoformat()-To convert a string in the standard ISO 8601 date format (YYYY-MM-DD) into a datetime.date object.
+
+Syntax: date.fromisoformat(date_string) 
+
+Example:
+
+d = date.fromisoformat("2026-09-04")
+
+print(d)
+
+print(type(d))
+
+
+5.strftime()-Converts a date object into a formatted string of required format.
+
+Syntax: date_object.strftime(required_format)
+
+
+Example:
+
+d = date(2026, 9, 4)
+
+print(d.strftime("%d-%m-%Y"))
+
+Some important format codes:
+
+%d → Day
+%m → Month
+%Y → Four-digit year
+%y → Two-digit year
+
+Example2:
+
+print(d.strftime("%d/%m/%Y"))
+
+
+6.isoformat()-converts the date object into a string formatted according to the ISO 8601 standard (YYYY-MM-DD).
+
+Syntax:
+date_object.isoformat()
+
+Example:
+
+my_date = date(2026, 9, 4)
+
+iso_string = my_date.isoformat()
+
+print(iso_string)
+
+print(type(iso_string))
+
+
+7.replace() method is used to modify specific components (year, month, or day) of a date object. Because date objects in Python are immutable, this method does not change the original object; instead, it returns a brand-new date object with the updated values.
+
+Syntax:
+
+date_object.replace(year=YYYY, month=MM, day=DD)
+
+You can pass one, two, or all three of the following keyword arguments:
+
+year: New year integer (Must be between 1 and 9999)
+
+month: New month integer (Must be between 1 and 12)
+
+day: New day integer (Must be between 1 and 31 depending on the month)
+ 
+Note: If you provide an invalid value (like day=31 for February), Python will raise a ValueError.
+
+
+Example1:
+
+original_date = date(2023, 5, 15)
+
+new_date = original_date.replace(year=2026)
+
+print("Original:", original_date)  
+
+print("Modified:", new_date) 
+
+
+Example2:
+
+custom_date = date(1995, 8, 24)
+
+updated_date = custom_date.replace(month=12, day=25)
+
+print(upcoming_celebration) 
+
+
+8.weekday()-Returns the day of the week as an integer.
+
+The values are:
+
+Monday    → 0
+Tuesday   → 1
+Wednesday → 2
+Thursday  → 3
+Friday    → 4
+Saturday  → 5
+Sunday    → 6
+
+Syntax:
+
+date_object.weekday()
+
+Example:
+
+d = date(2026, 9, 21)
+
+myday=d.weekday()
+
+print(myday)
+
+
+9.isoweekday()-It returns the day of the week as an integer, where Monday is 1 and Sunday is 7. This follows the official ISO 8601 standard.
+
+The values are:
+
+Monday    → 1
+Tuesday   → 2
+Wednesday → 3
+Thursday  → 4
+Friday    → 5
+Saturday  → 6
+Sunday    → 7
+
+Syntax:
+
+date_object.isoweekday()
+
+Example:
+
+my_date = datetime.date(2026, 12, 22)
+
+day_num = my_date.isoweekday()
+
+print(day_num)  
+
+
+
+
+Time Module- The time module is a built-in Python module that provides functions for working with time, delays, timestamps, and system time.
+
+Syntax for importing:
+
+import time
+
+1. time()-It returns the current time in seconds since the Unix epoch. The "epoch" is the fixed starting point of time for computer systems, defined globally as January 1, 1970, 00:00:00 UTC.
+
+Syntax:
+
+time.time()
+
+Example:
+
+current_timestamp = time.time()
+
+print(current_timestamp)
+
+
+2.ctime()-converts a time value expressed in seconds since the epoch into a human-readable local time string. If you do not pass any arguments (or pass None), it automatically converts the current local time. 
+
+Syntax:
+
+time.ctime([seconds])
+
+seconds (optional): A floating-point number or integer representing seconds elapsed since January 1, 1970 (the Unix epoch).
+
+
+Examples:
+
+current_time = time.ctime()
+print("Current time:", current_time)
+
+specific_time = time.ctime(1000000000)
+print("Timestamp 1B:", specific_time)
+
+epoch_start = time.ctime(0)
+print("Epoch started:", epoch_start)
+
+
+3.pause()-suspends or pauses the execution of the current program for a specified number of seconds.
+
+Syntax:
+
+print("This prints immediately.")
+
+time.sleep(3)  
+
+print("This prints after 3 seconds later")
+
+
+4.localtime()-converts a timestamp (in seconds since the epoch) into a local time struct_time object. If you do not pass any arguments, it returns the current local time.
+
+Syntax:
+
+time.localtime()
+
+Example1:
+
+current_local = time.localtime()
+print(current_local)
+print(type(current_local))
+
+Example2:
+
+seconds_parameter = 2000000000
+local_time = time.localtime(seconds_parameter)
+print("Full struct_time object:")
+print(local_time)
+
+print("\nFormatted components:")
+print(f"Year:   {local_time.tm_year}")
+print(f"Month:  {local_time.tm_mon}")
+print(f"Day:    {local_time.tm_mday}")
+print(f"Time:   {local_time.tm_hour}:{local_time.tm_min}:{local_time.tm_sec} Local Time")
+
+Attribute Description            Values 
+tm_year    Year                  2026
+tm_mon     Month                 1 to 12
+tm_mday    Day of the Month      1 to 31
+tm_hour    Hour                  0 to 23
+tm_min     Minute                0 to 59
+tm_sec     Second                0 to 61 (60/61 are leap seconds)
+tm_wday    Day of the week       0 to 6 (Monday is 0)
+tm_yday    Day of the year       1 to 366
+
+
+
+5.gmtime()-converts a time value expressed in seconds (since the Unix epoch) into a struct_time object in UTC (Coordinated Universal Time / Greenwich Mean Time).
+
+Syntax:
+
+time.gmtime([seconds])
+
+secs (Optional): An integer or float representing the number of seconds since January 1, 1970.If secs is omitted or passed as None, the function automatically uses the current system time via time.time().
+
+Example1:
+
+current_utc = time.gmtime()
+
+print(current_utc)
+
+print(type(current_utc))
+
+Example2:
+
+seconds_parameter = 2000000000
+utc_time = time.gmtime(seconds_parameter)
+print("Full struct_time object:")
+print(utc_time)
+
+print("\nFormatted components:")
+print(f"Year:   {utc_time.tm_year}")
+print(f"Month:  {utc_time.tm_mon}")
+print(f"Day:    {utc_time.tm_mday}")
+print(f"Time:   {utc_time.tm_hour}:{utc_time.tm_min}:{utc_time.tm_sec} UTC")
+
+
+
+6.strftime()-Converts a struct_time object into a formatted string.
+
+Syntax:
+
+time.strftime(required_string_format,[struct_time_object])
+
+Note: struct_time_object is an optional parameter.
+
+Formattings used in String Representation:
+
+YEAR
+%Y  →  2026
+%y  →  26
+
+MONTH
+%B  →  September
+%b  →  Sep
+%m  →  09
+
+DAY
+%d  →  04
+
+WEEKDAY
+%A  →  Friday
+%a  →  Fri
+
+HOUR
+%H  →  18  (24-hour)
+%I  →  06  (12-hour)
+%p  →  PM
+
+TIME
+%M  →  05  (Minute)
+%S  →  09  (Second)
+
+current_time = time.strftime("%Y-%m-%d %H:%M:%S")
+
+print("Current Timestamp:", current_time)
+
+print('**********************')
+
+specific_time = time.localtime()
+
+print(specific_time)
+
+print(type(specific_time))
+
+readable_date = time.strftime("%A, %B %d, %Y", specific_time)
+
+print("Formatted Date:", readable_date)
+
+
+
+6.strptime()- Convert a date/time string into a time.struct_time object according to the specified format.
+Syntax:
+
+time.strptime(time_string, format_of_time_string)
+
+Example:
+
+date_str = "04 September, 2026"
+
+parsed_time = time.strptime(date_str, "%d %B, %Y")
+
+print(parsed_time)
+
+print(type(parsed_time))
+
+
+
+
+OS Module: The os module acts as a bridge between your Python program and the operating system, allowing Python to work with files, folders, processes, and other OS-related information.
+
+Syntax for importing:
+
+import os
+
+
+I. File and Directory Management
+
+1. mkdir()-This method is used to create a single new directory (folder) at a specified path.If the directory you are trying to create already exists, Python will throw a FileExistsError.
+
+Syntax: os.mkdir("Folder_name")
+
+Example:
+
+os.mkdir("Test")
+
+
+
+2. makedirs()-It is used to create a directory recursively. This means that if you specify a deeply nested folder path and any of the intermediate parent folders do not exist, Python will automatically create them for you. To prevent your script from crashing with a FileExistsError if the folder already exists, always include the exist_ok=True parameter.
+
+Syntax: os.makedirs("path",exist_ok=True)
+
+Example:
+
+import os
+
+path = "projects/2026/data_analysis"
+
+os.makedirs(path, exist_ok=True)
+
+
+
+3. getcwd()-It returns a string representing the absolute path of the folder from which your Python script is currently running.
+
+Syntax: os.getcwd()
+
+Example:
+
+res=os.getcwd()
+
+print("Current working directory is:",res)
+
+
+
+4. chdir()- It is used to change the current working directory to a specified path. Once executed, all subsequent relative file operations (like opening or saving files) will occur relative to this new directory.
+
+Syntax: os.chdir("path")
+
+Example:
+
+print("Before changing directory:")
+
+print(os.getcwd())
+
+new_path="C:\\mbu_project"
+
+os.chdir(new_path)
+
+print("\n After changing directory:")
+
+print(os.getcwd())
+
+
+5. listdir()-This method returns a list containing the names of the files and folders in the specified directory path.
+
+Syntax: os.listdir()
+
+Example1:
+
+current_contents = os.listdir()
+print("Current directory:", current_contents)
+
+Example2:
+current_contents = os.listdir("C:\\mbu_project")
+
+print("Current directory:", current_contents)
+
+
+
+6.rename()- It is used to rename a file or directory from its existing name to a new name.
+
+Syntax: os.rename(old_name, new_name)
+
+Example:
+
+
+file = open("old_name.txt", "w")
+file.write("Python is easy to learn.")
+file.close()
+
+os.rename("old_name.txt", "new_name.txt")
+
+print("File renamed successfully.")
+
+
+
+7. remove()- It is used to delete a file from the operating system.
+
+Syntax: os.remove(file_path)
+
+Example: 
+
+
+file = open("sample.txt", "w")
+file.write("This file will be deleted.")
+file.close()
+
+
+os.remove("sample.txt")
+
+print("File deleted successfully.")
+
+
+
+8. rmdir()- It is used to remove an empty directory.
+
+Syntax: os.rmdir(directory_path)
+
+Example:
+
+import os
+
+
+os.mkdir("TestFolder")
+
+
+os.rmdir("TestFolder")
+
+print("Directory removed successfully.")
+
+
+
+II. OS-Process Management
+
+A process is a program that is currently being executed by the operating system. (Or) A program under execution is known as process.
+
+
+1. os.getpid()- It returns the Process ID (PID) of the currently running Python process. 
+
+Syntax: os.getpid()
+
+Example:
+
+
+process_id = os.getpid()
+
+print("Current Process ID:", process_id)
+
+
+
+2. os.system()- It is used to execute a command through the operating system's command shell.
+
+Syntax: os.system(command)
+
+Example:
+
+os.system("echo Hello from Operating System")
+
+os.system("notepad")
+
+
+3. os.path.exists()- It checks whether a specified file or directory exists at the given path.
+
+Syntax: os.path.exists(path)
+
+Example:
+
+print(os.path.exists("sample.txt"))
+print(os.path.exists("abc.txt"))
+
+It can also check directories in the following way:
+
+os.mkdir("Python")
+
+print(os.path.exists("Python"))
+
+
+4. os.path.join()- It is used to combine two or more path components into a single path using the appropriate path separator(/) for the operating system.
+
+Syntax: os.path.join(path1, path2, ...)
+
+Example: 
+
+path = os.path.join("College", "CSE", "Python")
+
+print(path) 
+
+
+
+
+
+
+
